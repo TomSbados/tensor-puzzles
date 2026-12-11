@@ -1,0 +1,2493 @@
+[
+  {
+    "name": "ones",
+    "params": [
+      "i"
+    ],
+    "prompt": "Create a one-dimensional tensor of length i filled with ones.",
+    "hint": "Start with arange(i). What happens if you multiply every element by zero?",
+    "tests": [
+      {
+        "args": [
+          5
+        ],
+        "want": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "args": [
+          1
+        ],
+        "want": [
+          1.0
+        ]
+      },
+      {
+        "args": [
+          3
+        ],
+        "want": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "args": [
+          8
+        ],
+        "want": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "sum",
+    "params": [
+      "a"
+    ],
+    "prompt": "Add all elements of a. Return a scalar or a vector of length one.",
+    "hint": "Take the dot product with a vector of ones.",
+    "tests": [
+      {
+        "args": [
+          [
+            3,
+            -1,
+            4,
+            2
+          ]
+        ],
+        "want": 8
+      },
+      {
+        "args": [
+          [
+            7
+          ]
+        ],
+        "want": 7
+      },
+      {
+        "args": [
+          [
+            2,
+            0,
+            1,
+            -3
+          ]
+        ],
+        "want": 0
+      },
+      {
+        "args": [
+          [
+            5,
+            -1,
+            -1,
+            -7,
+            2,
+            -6,
+            2
+          ]
+        ],
+        "want": -6
+      }
+    ]
+  },
+  {
+    "name": "outer",
+    "params": [
+      "a",
+      "b"
+    ],
+    "prompt": "Multiply every element of a by every element of b. Return a matrix with one row per element of a.",
+    "hint": "Add a column axis to a with [:, None].",
+    "tests": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            -2
+          ]
+        ],
+        "want": [
+          [
+            4,
+            -2
+          ],
+          [
+            8,
+            -4
+          ],
+          [
+            12,
+            -6
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            3,
+            -1,
+            4,
+            2
+          ],
+          [
+            2,
+            0,
+            1,
+            -3
+          ]
+        ],
+        "want": [
+          [
+            6,
+            0,
+            3,
+            -9
+          ],
+          [
+            -2,
+            0,
+            -1,
+            3
+          ],
+          [
+            8,
+            0,
+            4,
+            -12
+          ],
+          [
+            4,
+            0,
+            2,
+            -6
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            3
+          ],
+          [
+            3,
+            -1,
+            4,
+            2
+          ]
+        ],
+        "want": [
+          [
+            9,
+            -3,
+            12,
+            6
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            2,
+            0,
+            1,
+            -3
+          ],
+          [
+            0
+          ]
+        ],
+        "want": [
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "diag",
+    "params": [
+      "a"
+    ],
+    "prompt": "Extract the main diagonal of a square matrix as a vector.",
+    "hint": "Index both axes with the same increasing positions.",
+    "tests": [
+      {
+        "args": [
+          [
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        ],
+        "want": [
+          2,
+          4
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              0
+            ]
+          ]
+        ],
+        "want": [
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              -4,
+              -8,
+              -7,
+              6,
+              3
+            ],
+            [
+              -4,
+              -4,
+              -1,
+              1,
+              -4
+            ],
+            [
+              1,
+              0,
+              6,
+              3,
+              4
+            ],
+            [
+              -4,
+              -4,
+              0,
+              -3,
+              7
+            ],
+            [
+              -3,
+              -3,
+              7,
+              7,
+              3
+            ]
+          ]
+        ],
+        "want": [
+          -4,
+          -4,
+          6,
+          -3,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "name": "eye",
+    "params": [
+      "j"
+    ],
+    "prompt": "Build a j \u00d7 j identity matrix. Only the main diagonal contains ones.",
+    "hint": "Compare row positions with column positions.",
+    "tests": [
+      {
+        "args": [
+          3
+        ],
+        "want": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "args": [
+          5
+        ],
+        "want": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "args": [
+          1
+        ],
+        "want": [
+          [
+            1.0
+          ]
+        ]
+      },
+      {
+        "args": [
+          3
+        ],
+        "want": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "args": [
+          8
+        ],
+        "want": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "triu",
+    "params": [
+      "j"
+    ],
+    "prompt": "Build a j \u00d7 j matrix with ones on and above the diagonal and zeros below.",
+    "hint": "Which index is larger above the diagonal?",
+    "tests": [
+      {
+        "args": [
+          3
+        ],
+        "want": [
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "args": [
+          5
+        ],
+        "want": [
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "args": [
+          1
+        ],
+        "want": [
+          [
+            1.0
+          ]
+        ]
+      },
+      {
+        "args": [
+          3
+        ],
+        "want": [
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "args": [
+          8
+        ],
+        "want": [
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "cumsum",
+    "params": [
+      "a"
+    ],
+    "prompt": "Return the running totals of a, including the current element.",
+    "hint": "Think of each prefix as a column of triu.",
+    "tests": [
+      {
+        "args": [
+          [
+            3,
+            -1,
+            4,
+            2
+          ]
+        ],
+        "want": [
+          3,
+          2,
+          6,
+          8
+        ]
+      },
+      {
+        "args": [
+          [
+            7
+          ]
+        ],
+        "want": [
+          7
+        ]
+      },
+      {
+        "args": [
+          [
+            2,
+            0,
+            1,
+            -3
+          ]
+        ],
+        "want": [
+          2,
+          2,
+          3,
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            5,
+            -1,
+            -1,
+            -7,
+            2,
+            -6,
+            2
+          ]
+        ],
+        "want": [
+          5,
+          4,
+          3,
+          -4,
+          -2,
+          -8,
+          -6
+        ]
+      }
+    ]
+  },
+  {
+    "name": "diff",
+    "params": [
+      "a",
+      "i"
+    ],
+    "prompt": "Keep the first element. Subtract the previous element from each remaining value. i is the vector length.",
+    "hint": "Shift the indices by one and mask the wrapped value.",
+    "tests": [
+      {
+        "args": [
+          [
+            3,
+            -1,
+            4,
+            2
+          ],
+          4
+        ],
+        "want": [
+          3,
+          -4,
+          5,
+          -2
+        ]
+      },
+      {
+        "args": [
+          [
+            7
+          ],
+          1
+        ],
+        "want": [
+          7
+        ]
+      },
+      {
+        "args": [
+          [
+            2,
+            0,
+            1,
+            -3
+          ],
+          4
+        ],
+        "want": [
+          2,
+          -2,
+          1,
+          -4
+        ]
+      },
+      {
+        "args": [
+          [
+            5,
+            -1,
+            -1,
+            -7,
+            2,
+            -6,
+            2
+          ],
+          7
+        ],
+        "want": [
+          5,
+          -6,
+          0,
+          -6,
+          9,
+          -8,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "name": "vstack",
+    "params": [
+      "a",
+      "b"
+    ],
+    "prompt": "Stack two equal-length vectors into a matrix with a on top.",
+    "hint": "Use where with a two-row condition.",
+    "tests": [
+      {
+        "args": [
+          [
+            3,
+            -1,
+            4,
+            2
+          ],
+          [
+            2,
+            0,
+            1,
+            -3
+          ]
+        ],
+        "want": [
+          [
+            3,
+            -1,
+            4,
+            2
+          ],
+          [
+            2,
+            0,
+            1,
+            -3
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "want": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            2,
+            0,
+            1,
+            -3
+          ],
+          [
+            3,
+            -1,
+            4,
+            2
+          ]
+        ],
+        "want": [
+          [
+            2,
+            0,
+            1,
+            -3
+          ],
+          [
+            3,
+            -1,
+            4,
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "roll",
+    "params": [
+      "a",
+      "i"
+    ],
+    "prompt": "Rotate a one position left. Move its first element to the end. i is the length.",
+    "hint": "Use the remainder operator to wrap indices.",
+    "tests": [
+      {
+        "args": [
+          [
+            3,
+            -1,
+            4,
+            2
+          ],
+          4
+        ],
+        "want": [
+          -1,
+          4,
+          2,
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            7
+          ],
+          1
+        ],
+        "want": [
+          7
+        ]
+      },
+      {
+        "args": [
+          [
+            2,
+            0,
+            1,
+            -3
+          ],
+          4
+        ],
+        "want": [
+          0,
+          1,
+          -3,
+          2
+        ]
+      },
+      {
+        "args": [
+          [
+            5,
+            -1,
+            -1,
+            -7,
+            2,
+            -6,
+            2
+          ],
+          7
+        ],
+        "want": [
+          -1,
+          -1,
+          -7,
+          2,
+          -6,
+          2,
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "name": "flip",
+    "params": [
+      "a",
+      "i"
+    ],
+    "prompt": "Reverse the order of a vector of length i.",
+    "hint": "Try a negative slice step.",
+    "tests": [
+      {
+        "args": [
+          [
+            3,
+            -1,
+            4,
+            2
+          ],
+          4
+        ],
+        "want": [
+          2,
+          4,
+          -1,
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            7
+          ],
+          1
+        ],
+        "want": [
+          7
+        ]
+      },
+      {
+        "args": [
+          [
+            2,
+            0,
+            1,
+            -3
+          ],
+          4
+        ],
+        "want": [
+          -3,
+          1,
+          0,
+          2
+        ]
+      },
+      {
+        "args": [
+          [
+            5,
+            -1,
+            -1,
+            -7,
+            2,
+            -6,
+            2
+          ],
+          7
+        ],
+        "want": [
+          2,
+          -6,
+          2,
+          -7,
+          -1,
+          -1,
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "name": "compress",
+    "params": [
+      "g",
+      "v",
+      "i"
+    ],
+    "prompt": "Move the values selected by boolean mask g to the front in order. Fill the rest of the i positions with zeros.",
+    "hint": "Use a cumulative count of true entries to find each destination.",
+    "tests": [
+      {
+        "args": [
+          [
+            true,
+            false,
+            true,
+            false
+          ],
+          [
+            3,
+            -1,
+            4,
+            2
+          ],
+          4
+        ],
+        "want": [
+          3,
+          4,
+          0,
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            false
+          ],
+          [
+            5
+          ],
+          1
+        ],
+        "want": [
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            true,
+            true
+          ],
+          [
+            1,
+            2
+          ],
+          2
+        ],
+        "want": [
+          1,
+          2
+        ]
+      },
+      {
+        "args": [
+          [
+            false,
+            true,
+            true,
+            false
+          ],
+          [
+            2,
+            0,
+            1,
+            -3
+          ],
+          4
+        ],
+        "want": [
+          0,
+          1,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "pad_to",
+    "params": [
+      "a",
+      "i",
+      "j"
+    ],
+    "prompt": "Resize a vector of length i to length j. Trim from the right or append zeros.",
+    "hint": "Use modulo for safe indexing, then mask positions beyond the input.",
+    "tests": [
+      {
+        "args": [
+          [
+            3,
+            -1,
+            4,
+            2
+          ],
+          4,
+          6
+        ],
+        "want": [
+          3,
+          -1,
+          4,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            3,
+            -1,
+            4,
+            2
+          ],
+          4,
+          2
+        ],
+        "want": [
+          3,
+          -1
+        ]
+      },
+      {
+        "args": [
+          [
+            2
+          ],
+          1,
+          1
+        ],
+        "want": [
+          2
+        ]
+      },
+      {
+        "args": [
+          [
+            1
+          ],
+          1,
+          5
+        ],
+        "want": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "sequence_mask",
+    "params": [
+      "values",
+      "length"
+    ],
+    "prompt": "Keep the first length[r] entries of each row r. Replace later entries with zeros.",
+    "hint": "Compare a row of column indices with a column of lengths.",
+    "tests": [
+      {
+        "args": [
+          [
+            [
+              2,
+              3,
+              -1
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "want": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              2,
+              3,
+              -1
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "want": [
+          [
+            2,
+            3,
+            -1
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              2
+            ]
+          ],
+          [
+            1
+          ]
+        ],
+        "want": [
+          [
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "bincount",
+    "params": [
+      "a",
+      "j"
+    ],
+    "prompt": "Count each integer from 0 through j \u2212 1 in a. Include empty bins.",
+    "hint": "Compare every input to every bin, then reduce using @.",
+    "tests": [
+      {
+        "args": [
+          [
+            1,
+            0,
+            1,
+            3
+          ],
+          4
+        ],
+        "want": [
+          1,
+          2,
+          0,
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            0
+          ],
+          3
+        ],
+        "want": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            2,
+            2,
+            2,
+            1
+          ],
+          3
+        ],
+        "want": [
+          0,
+          1,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "name": "scatter_add",
+    "params": [
+      "values",
+      "link",
+      "j"
+    ],
+    "prompt": "Add each value to the bin given by its matching link. Return j bin totals.",
+    "hint": "Use the values as weights in a bin membership matrix.",
+    "tests": [
+      {
+        "args": [
+          [
+            3,
+            -1,
+            4,
+            2
+          ],
+          [
+            1,
+            0,
+            1,
+            3
+          ],
+          4
+        ],
+        "want": [
+          -1.0,
+          7.0,
+          0.0,
+          2.0
+        ]
+      },
+      {
+        "args": [
+          [
+            2,
+            0,
+            1,
+            -3
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          1
+        ],
+        "want": [
+          0.0
+        ]
+      },
+      {
+        "args": [
+          [
+            5
+          ],
+          [
+            2
+          ],
+          4
+        ],
+        "want": [
+          0.0,
+          0.0,
+          5.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "flatten",
+    "params": [
+      "a",
+      "i",
+      "j"
+    ],
+    "prompt": "Read an i \u00d7 j matrix row by row into a single vector.",
+    "hint": "Divide flat positions by j to get rows. The remainder gives columns.",
+    "tests": [
+      {
+        "args": [
+          [
+            [
+              2,
+              3,
+              -1
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ],
+          2,
+          3
+        ],
+        "want": [
+          2,
+          3,
+          -1,
+          0,
+          4,
+          5
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          2,
+          1
+        ],
+        "want": [
+          2,
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              3,
+              -1,
+              4,
+              2
+            ]
+          ],
+          1,
+          4
+        ],
+        "want": [
+          3,
+          -1,
+          4,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "name": "linspace",
+    "params": [
+      "i",
+      "j",
+      "n"
+    ],
+    "prompt": "Create n equally spaced values from i to j inclusive. Both endpoints are length-one tensors. For n = 1 return i.",
+    "hint": "Add a boolean correction to the denominator when n equals one.",
+    "tests": [
+      {
+        "args": [
+          [
+            1
+          ],
+          [
+            3
+          ],
+          5
+        ],
+        "want": [
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0
+        ]
+      },
+      {
+        "args": [
+          [
+            2
+          ],
+          [
+            -1
+          ],
+          1
+        ],
+        "want": [
+          2.0
+        ]
+      },
+      {
+        "args": [
+          [
+            -2
+          ],
+          [
+            3
+          ],
+          4
+        ],
+        "want": [
+          -2.0,
+          -0.33333333333333326,
+          1.3333333333333335,
+          3.0
+        ]
+      },
+      {
+        "args": [
+          [
+            4
+          ],
+          [
+            0
+          ],
+          3
+        ],
+        "want": [
+          4.0,
+          2.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "heaviside",
+    "params": [
+      "a",
+      "b"
+    ],
+    "prompt": "Return zero for negative entries of a and one for positive entries. At zeros use the corresponding value of b.",
+    "hint": "Separate the positive and zero cases with two masks.",
+    "tests": [
+      {
+        "args": [
+          [
+            -3,
+            0,
+            2
+          ],
+          [
+            1,
+            4,
+            2
+          ]
+        ],
+        "want": [
+          0.0,
+          4.0,
+          1.0
+        ]
+      },
+      {
+        "args": [
+          [
+            2,
+            0,
+            1,
+            -3
+          ],
+          [
+            3,
+            -1,
+            4,
+            2
+          ]
+        ],
+        "want": [
+          1.0,
+          -1.0,
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "args": [
+          [
+            0
+          ],
+          [
+            -1
+          ]
+        ],
+        "want": [
+          -1.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "repeat",
+    "params": [
+      "a",
+      "d"
+    ],
+    "prompt": "Stack d[0] copies of a as rows of a matrix. d is a length-one tensor.",
+    "hint": "Broadcast against a column of ones.",
+    "tests": [
+      {
+        "args": [
+          [
+            3,
+            -1,
+            4,
+            2
+          ],
+          [
+            2
+          ]
+        ],
+        "want": [
+          [
+            3,
+            -1,
+            4,
+            2
+          ],
+          [
+            3,
+            -1,
+            4,
+            2
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            1
+          ],
+          [
+            3
+          ]
+        ],
+        "want": [
+          [
+            1
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            2,
+            0,
+            1,
+            -3
+          ],
+          [
+            1
+          ]
+        ],
+        "want": [
+          [
+            2,
+            0,
+            1,
+            -3
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "bucketize",
+    "params": [
+      "v",
+      "boundaries"
+    ],
+    "prompt": "For each value, count the sorted boundaries less than or equal to it.",
+    "hint": "Build a matrix of comparisons and count matches per row.",
+    "tests": [
+      {
+        "args": [
+          [
+            3,
+            -1,
+            4,
+            2
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        "want": [
+          2,
+          0,
+          3,
+          2
+        ]
+      },
+      {
+        "args": [
+          [
+            2,
+            0,
+            1,
+            -3
+          ],
+          [
+            0
+          ]
+        ],
+        "want": [
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "want": [
+          1,
+          2,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "name": "item_similarity",
+    "params": [
+      "R"
+    ],
+    "prompt": "Rows of R are users and columns are items. Return the item-by-item cosine similarity matrix. An unrated item has zero similarity to every item, including itself.",
+    "hint": "Normalize columns with np.linalg.norm along axis 0. Replace zero divisors with one.",
+    "tests": [
+      {
+        "args": [
+          [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ]
+          ]
+        ],
+        "want": [
+          [
+            0.9999999999999998,
+            0.7071067811865475,
+            0.7071067811865475
+          ],
+          [
+            0.7071067811865475,
+            1.0,
+            0.0
+          ],
+          [
+            0.7071067811865475,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        ],
+        "want": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0000000000000002
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              0.8025260436563659,
+              0.1126053087655774,
+              0.8034583740556055,
+              0.524145523384552
+            ],
+            [
+              0.4607519563302035,
+              0.3972134826561802,
+              0.7828259889509414,
+              0.29706877756911687
+            ],
+            [
+              0.14894265036056575,
+              0.8502271879337103,
+              0.08119741202713904,
+              0.4698920327732641
+            ],
+            [
+              0.5228305839960607,
+              0.9625595856535732,
+              0.7109633568754923,
+              0.2647209551659525
+            ],
+            [
+              0.6758277796053814,
+              0.30556375144991277,
+              0.6273309608054358,
+              0.16984264833898732
+            ]
+          ]
+        ],
+        "want": [
+          [
+            0.9999999999999999,
+            0.6325982012488529,
+            0.9718695132232457,
+            0.8403917338476943
+          ],
+          [
+            0.6325982012488529,
+            1.0000000000000002,
+            0.6617509733669426,
+            0.7728251727521291
+          ],
+          [
+            0.9718695132232457,
+            0.6617509733669426,
+            1.0,
+            0.8117017350046534
+          ],
+          [
+            0.8403917338476943,
+            0.7728251727521291,
+            0.8117017350046534,
+            1.0000000000000002
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "collaborative_filter",
+    "params": [
+      "R",
+      "S"
+    ],
+    "prompt": "Predict missing ratings using item similarity S. For each user and target item, average their nonzero ratings weighted by the corresponding column of S. Divide by the sum of absolute weights for rated items. Return zero for known ratings or no support.",
+    "hint": "Use R @ S for totals and a rated mask @ abs(S) for weights.",
+    "tests": [
+      {
+        "args": [
+          [
+            [
+              5,
+              0,
+              2
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ],
+          [
+            [
+              1.0,
+              0.5,
+              0.0
+            ],
+            [
+              0.5,
+              1.0,
+              0.5
+            ],
+            [
+              0.0,
+              0.5,
+              1.0
+            ]
+          ]
+        ],
+        "want": [
+          [
+            0.0,
+            3.5,
+            0.0
+          ],
+          [
+            3.0,
+            0.0,
+            3.0
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          [
+            [
+              1.0,
+              -0.2
+            ],
+            [
+              -0.2,
+              1.0
+            ]
+          ]
+        ],
+        "want": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -4.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        ],
+        "want": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "factorize",
+    "params": [
+      "R",
+      "U",
+      "V",
+      "lr"
+    ],
+    "prompt": "Take one gradient descent step on \u00bd times the sum of squared errors over nonzero ratings in R. Rows of U and V are user and item factors. Predict with U @ V.T. Update both from the original factors using learning rate lr. Return the updated prediction matrix.",
+    "hint": "Mask residuals E at missing ratings. Gradients are E @ V and E.T @ U.",
+    "tests": [
+      {
+        "args": [
+          [
+            [
+              4,
+              0
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          [
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          [
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          0.1
+        ],
+        "want": [
+          [
+            1.6900000000000002,
+            1.56
+          ],
+          [
+            2.7300000000000004,
+            2.52
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              2,
+              3,
+              -1
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ],
+          [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          [
+            [
+              0.9533153039503643,
+              0.6448249098351962
+            ],
+            [
+              0.2082104342193929,
+              0.5426705807611374
+            ],
+            [
+              0.07302980041583662,
+              0.6800438818463403
+            ]
+          ],
+          0.02
+        ],
+        "want": [
+          [
+            1.0223228525130779,
+            0.2898395406322945,
+            0.0755009026242642
+          ],
+          [
+            0.7270815484947988,
+            0.6761898625097258,
+            0.841303211535451
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              0
+            ]
+          ],
+          [
+            [
+              1
+            ]
+          ],
+          [
+            [
+              2
+            ]
+          ],
+          0.5
+        ],
+        "want": [
+          [
+            2.0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "two_tower",
+    "params": [
+      "X",
+      "Y",
+      "W",
+      "B"
+    ],
+    "prompt": "Build separate user and item towers. Project user rows X with W and item rows Y with B. Apply ReLU to each projection, then score every user\u2013item pair by dot product. Return a users \u00d7 items matrix.",
+    "hint": "Use np.maximum for ReLU. Transpose the item embeddings before scoring.",
+    "tests": [
+      {
+        "args": [
+          [
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              1
+            ]
+          ]
+        ],
+        "want": [
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              2,
+              3,
+              -1
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ],
+          [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          [
+            [
+              -0.17206463277353776,
+              -0.39948014440884744
+            ],
+            [
+              -0.1029609523727205,
+              -1.3534476621785918
+            ],
+            [
+              -0.6137767920837373,
+              -0.3729750062443944
+            ]
+          ],
+          [
+            [
+              0.3124041230407407,
+              0.4077131560734278
+            ],
+            [
+              1.2898917580026816,
+              -0.14455451595685592
+            ],
+            [
+              0.24227540138800382,
+              0.8340929295393072
+            ],
+            [
+              0.4469684137105461,
+              0.7721975415080244
+            ]
+          ]
+        ],
+        "want": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              -1
+            ]
+          ],
+          [
+            [
+              1
+            ]
+          ],
+          [
+            [
+              1
+            ]
+          ],
+          [
+            [
+              2
+            ]
+          ]
+        ],
+        "want": [
+          [
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "chain_rule",
+    "params": [
+      "x",
+      "w",
+      "b",
+      "y"
+    ],
+    "prompt": "Compute the gradient with respect to w for the scalar loss \u00bd(h \u2212 y)\u00b2, where h = tanh(x @ w + b). Inputs x and w are vectors. Return a vector with the same shape as w.",
+    "hint": "Multiply the loss derivative by 1 \u2212 h\u00b2 and the derivative of the linear expression.",
+    "tests": [
+      {
+        "args": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            -1
+          ],
+          0,
+          1
+        ],
+        "want": [
+          -1.0,
+          -2.0
+        ]
+      },
+      {
+        "args": [
+          [
+            2,
+            0,
+            1,
+            -3
+          ],
+          [
+            0.1,
+            0.3,
+            0.2,
+            -0.1
+          ],
+          0.2,
+          -0.5
+        ],
+        "want": [
+          1.184473098655314,
+          0.0,
+          0.592236549327657,
+          -1.7767096479829712
+        ]
+      },
+      {
+        "args": [
+          [
+            -2
+          ],
+          [
+            0.5
+          ],
+          1.5,
+          0.75
+        ],
+        "want": [
+          0.4528096180653039
+        ]
+      }
+    ]
+  }
+]
