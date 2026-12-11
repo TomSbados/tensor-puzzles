@@ -6,23 +6,18 @@
 <link rel="stylesheet" href="vendor/codemirror.css">
 <link rel="stylesheet" href="vendor/dialog.css">
 <link rel="stylesheet" href="style.css">
-<header><nav>
-<button id="menu">Exercises ▾</button>
-<span id="progress"></span><span class="grow"></span>
-<label>Dark mode <input type="checkbox" role="switch" id="dark"></label>
-</nav></header>
 <main>
 <article>
-<div class="row"><small id="category"></small><span class="grow"></span><button id="prev" aria-label="Previous exercise">‹</button><button id="next" aria-label="Next exercise">›</button></div>
+<nav class="row"><button id="menu" aria-haspopup="dialog">Exercises ▾</button><small id="category"></small><span class="grow"></span><button id="prev" aria-label="Previous exercise">‹</button><button id="next" aria-label="Next exercise">›</button></nav>
 <h1></h1><p id="prompt"></p>
 <section><small>Example</small><div id="example"></div></section>
 <details><summary>Hint</summary><p id="hint"></p></details>
 <details><summary>Rules & helpers</summary><p id="rules"></p><p>Python with NumPy as <code>np</code>. Use <code>arange(n)</code> for indices 0 to n − 1 and <code>where(mask, a, b)</code> to choose values. Earlier puzzle functions are available.</p><a href="https://github.com/srush/tensor-puzzles" target="_blank" rel="noopener">Original puzzles by Sasha Rush & Marcos Treviso ↗</a></details>
 </article>
 <div class="panel">
-<div class="row tools">Python <span id="status"></span><span class="grow"></span><span id="mode"></span><label>Vim <input type="checkbox" role="switch" id="vim"></label></div>
+<div class="row tools">Python<span class="grow"></span><span id="mode"></span><label>Vim <input type="checkbox" role="switch" id="vim"></label><label>Dark mode <input type="checkbox" role="switch" id="dark"></label></div>
 <textarea aria-label="Python code"></textarea>
-<div class="row actions"><button id="reset">Reset</button><span class="grow"></span><button id="run">Run <kbd>Ctrl ↵</kbd></button></div>
+<div class="row actions"><button id="reset">Reset</button><span id="status"></span><span class="grow"></span><button id="run">Run <kbd>Ctrl ↵</kbd></button></div>
 <div id="console" aria-live="polite">
 <div class="row"><small>Output</small><span class="grow"></span><select id="cases" aria-label="Test case" hidden></select></div>
 <pre id="out"></pre>
@@ -33,6 +28,6 @@
 </div>
 </div>
 </main>
-<dialog><div class="row"><strong>Exercises</strong><span class="grow"></span><button id="close" aria-label="Close">×</button></div><div id="list"></div></dialog>
+<dialog><div class="row"><strong>Exercises</strong><span id="progress"></span><span class="grow"></span><button id="close" aria-label="Close">×</button></div><div id="list"></div></dialog>
 <script src="vendor/codemirror.js"></script><script src="vendor/python.js"></script><script src="vendor/dialog.js"></script><script src="vendor/searchcursor.js"></script><script src="vendor/matchbrackets.js"></script><script src="vendor/vim.js"></script><script type="module" src="main.js"></script>
 </html>

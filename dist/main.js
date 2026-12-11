@@ -60,7 +60,7 @@ function select(n){
   if(running) stop()
   index=n
   const p=puzzles[n]
-  $('#category').textContent=group(n)+' / '+number(n)
+  $('#category').textContent=number(n)+' / '+puzzles.length
   $('h1').textContent=title(p)
   $('#prompt').textContent=p.prompt
   $('#hint').textContent=p.hint
